@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Əlilliyin Qiymətləndirilməsi – Rəqəmsal Sosial İş</title>
+<style>
+:root{--bg:#f1f4fb;--card:#fff;--tx:#14213d;--mut:#5a6478;--acc:#2563eb;--on:#fff;--bd:#d9dfec}
+[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--tx:#e8edf7;--mut:#a3b0c7;--on:#0f172a;--bd:#334155}
+[data-theme=contrast]{--bg:#000;--card:#000;--tx:#ff0;--mut:#fff;--acc:#ff0;--on:#000;--bd:#fff}
+*{box-sizing:border-box}html{font-size:16px}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.55rem .8rem}
+button{cursor:pointer}.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}input:not([type=checkbox]):not([type=radio]),textarea,select{width:100%}
+h2,h3{margin:.2rem 0 .6rem}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row>input{flex:1}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:1rem;background:linear-gradient(135deg,#1e3a8a,#0e7490 60%,#065f46)}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;max-width:860px;width:100%}
+.lc{background:var(--card);border-radius:18px;padding:1.4rem;box-shadow:0 10px 30px #0004}
+.lc h2{display:flex;gap:.5rem;align-items:center}.tabs{display:flex;gap:.4rem;margin:.6rem 0}.tabs button{flex:1}.tabs .on{background:var(--acc);color:var(--on)}
+.hint{font-size:.8rem;color:var(--mut)}.chip{display:inline-block;padding:.1rem .5rem;border:1px solid var(--bd);border-radius:99px;font-size:.8rem;cursor:pointer;margin:.1rem}
+.title{color:#fff;text-align:center;max-width:860px;margin-bottom:1rem}
+/* app */
+#app{display:none;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--bd);padding:1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:.4rem}
+aside .brand{font-weight:800;font-size:1.05rem;margin-bottom:.5rem}
+aside .nb{text-align:left;border:0;background:none;border-radius:10px}aside .nb[aria-current=true]{background:var(--acc);color:var(--on)}
+.me{margin-top:auto;font-size:.85rem;color:var(--mut)}
+main{padding:1rem;min-width:0}
+section{display:none}section.on{display:block}
+.hero{background:linear-gradient(120deg,var(--acc),#0f172a 160%);color:#fff;border-radius:18px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+[data-theme=contrast] .hero{background:#000;border:2px solid #ff0;color:#ff0}.hero h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem}
+.stat b{font-size:1.8rem;display:block}.stat i{font-size:1.5rem;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--bd);padding:.45rem;text-align:left}
+.badge{padding:.1rem .6rem;border-radius:99px;border:1px solid var(--acc);font-size:.8rem}
+.steps{display:flex;gap:.3rem;margin-bottom:1rem;flex-wrap:wrap}.steps span{flex:1;min-width:100px;text-align:center;padding:.45rem;border:1px solid var(--bd);border-radius:10px;font-size:.82rem;cursor:pointer}
+.steps .on{background:var(--acc);color:var(--on)}.steps .dn{border-color:#15803d}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}.opts label{margin:0;font-weight:500;border:1px solid var(--bd);border-radius:99px;padding:.3rem .8rem;display:flex;gap:.4rem;align-items:center;cursor:pointer}
+.opts label:has(input:checked){background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sc{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin:.3rem 0}.sc select{width:auto}
+.tl{list-style:none;padding:0;margin:0}.tl li{padding:.4rem 0 .4rem 1.6rem;position:relative}.tl li:before{content:"○";position:absolute;left:0}.tl li.dn:before{content:"●";color:#15803d}.tl li.cur:before{content:"◉";color:var(--acc)}
+.msgs{height:250px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:.5rem;margin-bottom:.5rem}
+.m{margin:.25rem 0;padding:.4rem .7rem;border-radius:12px;background:var(--bg);max-width:80%}.m.me{margin-left:auto;background:var(--acc);color:var(--on)}
+.res{font-size:1.2rem;font-weight:700;padding:.7rem;border-radius:10px;background:var(--bg);margin-top:.8rem}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);max-width:520px}
+#a11y{position:fixed;right:0;top:60px;width:270px;max-width:90vw;background:var(--card);border:1px solid var(--bd);border-radius:14px 0 0 14px;padding:1rem;transform:translateX(105%);transition:.2s;z-index:9}#a11y.open{transform:none}
+#fab{position:fixed;right:1rem;top:.7rem;z-index:10}
+#bot{position:fixed;right:1rem;bottom:1rem;z-index:8}#botwin{display:none;width:320px;max-width:92vw;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:.75rem;margin-bottom:.5rem}
+.simple .stat:nth-child(n+3),.simple .adv{display:none}.mask{letter-spacing:2px}
+.bar{background:var(--bg);border-radius:8px;overflow:hidden;margin:.25rem 0}.bar i{display:block;background:var(--acc);color:var(--on);padding:.1rem .5rem;font-size:.8rem;font-style:normal;white-space:nowrap}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}.g2 input:disabled,.g2 select:disabled,.g2 textarea:disabled{opacity:.85}
+@media(max-width:760px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.me{margin:0}}
+@media print{aside,#fab,#bot,#a11y,.noprint{display:none!important}#app{display:block}body{background:#fff;color:#000}.hero{background:#fff;color:#000;border:1px solid #000}}
+</style>
+</head>
+<body>
+<button id="fab" class="noprint" aria-expanded="false" aria-controls="a11y" onclick="tgA()">♿ Əlçatanlıq</button>
+
+<!-- GİRİŞ BÖLMƏSİ -->
+<div id="login">
+ <div>
+  <div class="title"><h1 style="margin:0">🧩 Əlilliyin Qiymətləndirilməsi</h1><p>Rəqəmsal Sosial İş Sistemi</p></div>
+  <div class="lg">
+   <div class="lc" aria-labelledby="l1">
+    <h2 id="l1">👤 Müraciətçi girişi</h2>
+    <p class="hint">Əlilliyi olan şəxslər və qanuni nümayəndələr üçün.</p>
+    <label for="ae">E-poçt və ya FİN</label><input id="ae" autocomplete="username" value="aysel@mail.az">
+    <label for="apw">Şifrə</label><input id="apw" type="password" autocomplete="current-password" value="demo1234">
+    <p><button class="p" style="width:100%" onclick="loginAp()">Daxil ol</button></p>
+    <p class="hint">Hesabınız yoxdur? <a href="#" onclick="alert('Qeydiyyat formu (demo)');return false">Qeydiyyatdan keçin</a></p>
+   </div>
+   <div class="lc" aria-labelledby="l2">
+    <h2 id="l2">🛡 Əməkdaş girişi</h2>
+    <p class="hint">Sosial işçi, mütəxəssislər, inzibatçı və auditor.</p>
+    <div class="tabs" role="tablist"><button class="on" id="t1" onclick="stab(1)">SİMA</button><button id="t2" onclick="stab(2)">Kod + parol</button></div>
+    <div id="s1">
+     <label for="sr">Demo rol (SİMA reyestrindən)</label>
+     <select id="sr"><option value="sw">Sosial işçi</option><option value="ps">Psixoloq</option><option value="dr">Həkim</option><option value="lw">Hüquqşünas</option><option value="ad">İnzibatçı</option><option value="au">Auditor</option></select>
+     <p><button class="p" style="width:100%" onclick="loginSima()">🔏 SİMA ilə daxil ol</button></p>
+     <p class="hint" id="sm">Rəqəmsal imza tətbiqində təsdiq tələb olunacaq (mock).</p>
+    </div>
+    <div id="s2" style="display:none">
+     <label for="kc">İstifadəçi kodu</label><input id="kc" placeholder="məs. SW-101" autocomplete="username">
+     <label for="kp">Parol</label><input id="kp" type="password" autocomplete="current-password">
+     <label for="k2">2FA kodu</label><input id="k2" inputmode="numeric" maxlength="6" placeholder="123456">
+     <p><button class="p" style="width:100%" onclick="loginKod()">Daxil ol</button></p>
+     <p class="hint">Demo: <span class="chip" onclick="fill('SW-101')">SW-101</span><span class="chip" onclick="fill('PS-201')">PS-201</span><span class="chip" onclick="fill('DR-301')">DR-301</span><span class="chip" onclick="fill('LW-401')">LW-401</span><span class="chip" onclick="fill('AD-001')">AD-001</span><span class="chip" onclick="fill('AU-001')">AU-001</span> · parol: istənilən, 2FA: 123456</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- TƏTBİQ -->
+<div id="app">
+ <aside><div class="brand">🧩 Sosial İş</div><div id="nav" style="display:contents"></div>
+  <div class="me"><div id="who"></div><button onclick="logout()" style="margin-top:.4rem">⎋ Çıxış</button></div></aside>
+ <main>
+  <section id="dash"></section>
+
+  <section id="wiz">
+   <h2>📝 Qiymətləndirmə – Case #101</h2><div class="steps" id="steps"></div>
+   <div class="card" id="sb"></div>
+   <div class="row noprint" style="margin-top:.8rem"><button onclick="go(-1)">← Geri</button><button class="p" onclick="save(1)">💾 Yadda saxla</button><button onclick="go(1)">İrəli →</button><button onclick="pr()">🖨 PDF / Çap</button></div>
+  </section>
+
+  <section id="tool"><h2 id="tn"></h2><p class="hint">Yalnız sizə yönləndirilmiş işlər açıqdır. Şəxsi məlumatlar maskalıdır.</p>
+   <div class="card"><label for="tc">Case</label><select id="tc"><option>#101 – A*** M***</option><option>#103 – G*** Ə***</option></select><label for="tsel">Qiymətləndirmə aləti</label><select id="tsel" onchange="rTool()"></select><div id="tb"></div>
+   <div class="res" id="tr">Nəticə: –</div>
+   <label for="top">Mütəxəssis rəyi</label><textarea id="top" rows="3"></textarea>
+   <div class="row noprint" style="margin-top:.6rem"><button class="p" onclick="saveTool()">✔ Rəyi göndər</button><button onclick="pr()">🖨 Çap</button></div></div>
+<div class="card" style="margin-top:.8rem"><h3>📓 Görüş qeydləri</h3><div class="row"><input id="ni" aria-label="Qeyd" placeholder="Müşahidə / görüş qeydi…"><button class="p" onclick="addNote()">Əlavə et</button></div><ul id="nl" class="tl"></ul></div></section>
+
+  <section id="app2"><h2>📄 Elektron müraciət</h2>
+   <div class="card"><label for="ad">Ad, soyad</label><input id="ad" value="Aysel Məmmədova">
+   <label for="tp">Müraciət növü</label><select id="tp"><option>İlkin qiymətləndirmə</option><option>Təkrar qiymətləndirmə</option></select>
+   <label for="fl">Sənədlər (arayış, şəxsiyyət vəsiqəsi)</label><input type="file" id="fl" multiple>
+   <p class="row"><button class="p" onclick="lg2('CREATE','Müraciət göndərildi');alert('Müraciət göndərildi')">Göndər</button><button onclick="pr()">🖨 Çap</button></p></div></section>
+
+  <section id="chat"><h2>💬 Çat və zənglər</h2>
+   <div class="row noprint" style="margin-bottom:.5rem"><button onclick="call('Video')">📹 Video</button><button onclick="call('Səsli')">📞 Səsli</button><span class="badge">⏺ Hamısı case-ə arxivlənir</span></div>
+   <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+   <div class="row"><input id="mi" aria-label="Mesaj" placeholder="Mesaj yazın…" onkeydown="if(event.key=='Enter')send()"><button class="p" onclick="send()">Göndər</button></div></section>
+
+  <section id="ref"><h2>🔀 Yönləndirmələr</h2>
+   <div class="row noprint" id="radd"><select id="rcs" style="width:auto"><option value="101">#101</option><option value="102">#102</option><option value="103">#103</option></select><select id="rt" style="width:auto"><option>Psixoloq</option><option>Həkim</option><option>Hüquqşünas</option><option>Kənar: Təhsil</option><option>Kənar: Məşğulluq</option><option>Kənar: Tibb</option></select><button class="p" onclick="addRef()">+ Yönləndir</button></div>
+   <div class="card" style="margin-top:.6rem"><table id="refs"><thead><tr><th>Case</th><th>Müraciətçi</th><th>Qurum/Mütəxəssis</th><th>Prioritet</th><th>Status</th><th>Qeyd</th><th></th></tr></thead><tbody></tbody></table></div></section>
+
+  <section id="aud"><h2>🔍 Audit jurnalı</h2>
+   <div class="row noprint"><input id="af" placeholder="Filtr…" aria-label="Filtr" oninput="rAud()"><button onclick="pr()">🖨 Çap</button></div>
+   <div class="card" style="overflow:auto;margin-top:.6rem"><table><thead><tr><th>Vaxt</th><th>İstifadəçi</th><th>IP</th><th>Əməliyyat</th><th>Təfərrüat</th></tr></thead><tbody id="ab"></tbody></table></div></section>
+
+  <section id="prof"><h2>🪪 Şəxsi məlumatlarım və xidmətlər</h2><div class="card"><div class="g2" id="pf"></div><h3>Müraciət etdiyim xidmətlər</h3><div class="opts" id="pfs"></div>
+<p class="row noprint"><button class="p" onclick="saveP('#pf')">💾 Yadda saxla</button><button onclick="pr()">🖨 Çap</button></p></div></section>
+<section id="cl"><h2>📇 Müraciətçi məlumatları</h2><div class="row"><select id="clc" style="width:auto" aria-label="Case"><option>#101 – Aysel M.</option></select><span class="badge" id="clb"></span><button id="edb" class="noprint" onclick="tgEd()">✏️ Redaktə rejimi</button></div>
+<div class="card" style="margin-top:.6rem"><div class="g2" id="cf"></div><h3>Seçilmiş xidmətlər</h3><div class="opts" id="cfs"></div>
+<p class="row noprint"><button class="p" id="csv" style="display:none" onclick="saveP('#cf')">💾 Dəyişiklikləri saxla</button><button onclick="pr()">🖨 Çap</button></p></div></section>
+<section id="ver"><h2>🏛 Qurumlar üzrə məlumat yoxlaması</h2><p class="hint">Hansı məlumat hansı qurumdan yoxlanılır (mock API: /api/verify/{qurum}).</p><div class="row noprint"><button class="p" onclick="vAll()">Hamısını yoxla</button></div>
+<div class="card" style="overflow:auto;margin-top:.6rem"><table><thead><tr><th>Məlumat</th><th>Qurum / sistem</th><th>Məqsəd</th><th>Status</th><th></th></tr></thead><tbody id="vb"></tbody></table></div></section>
+<section id="rep"><h2>📊 Hesabat</h2><div class="row noprint"><select id="rp" onchange="rRep()" style="width:auto" aria-label="Dövr"><option>Aylıq</option><option>Rüblük</option><option>İllik</option></select><button onclick="pr()">🖨 PDF / Çap</button></div><div id="rb" style="margin-top:.6rem"></div></section>
+<section id="adm"><h2>👥 İstifadəçilər və rollar</h2>
+   <div class="card"><table><thead><tr><th>Kod</th><th>Ad</th><th>Rol</th><th>Giriş</th><th>2FA</th></tr></thead><tbody>
+   <tr><td>SW-101</td><td>N. Həsənov</td><td>Sosial işçi</td><td>SİMA / kod</td><td>✔</td></tr><tr><td>PS-201</td><td>L. Əliyeva</td><td>Psixoloq</td><td>SİMA / kod</td><td>✔</td></tr>
+   <tr><td>DR-301</td><td>E. Nağıyev</td><td>Həkim</td><td>SİMA / kod</td><td>✔</td></tr><tr><td>LW-401</td><td>S. Kərimov</td><td>Hüquqşünas</td><td>SİMA / kod</td><td>✔</td></tr>
+   <tr><td>AU-001</td><td>R. Quliyev</td><td>Auditor</td><td>SİMA / kod</td><td>✔</td></tr></tbody></table></div></section>
+ </main>
+</div>
+
+<dialog id="gd"><div id="gdb"></div><p><button onclick="$('#gd').close()">Bağla</button></p></dialog>
+<div id="a11y" role="dialog" aria-label="Əlçatanlıq paneli"><h2 style="font-size:1.1rem">♿ Əlçatanlıq</h2>
+ <div class="row"><button onclick="fs(-1)" aria-label="Şrifti kiçilt">A−</button><button onclick="fs(1)" aria-label="Şrifti böyüt">A+</button></div>
+ <label for="th">Rejim</label><select id="th" onchange="document.documentElement.dataset.theme=this.value"><option value="light">Açıq</option><option value="dark">Tünd</option><option value="contrast">Yüksək kontrast</option></select>
+ <label style="font-weight:400"><input type="checkbox" style="width:auto" onchange="document.body.classList.toggle('simple',this.checked)"> Sadələşdirilmiş interfeys</label>
+ <label style="font-weight:400"><input type="checkbox" id="tts" style="width:auto"> Fokusda səsli oxuma</label>
+ <p class="row"><button onclick="speak(document.querySelector('section.on').innerText)">🔊 Oxu</button><button onclick="dictate()">🎤 Səsli idarə</button></p></div>
+
+<div id="bot" class="noprint"><div id="botwin" role="dialog" aria-label="AI köməkçi"><b>🤖 Köməkçi (24/7)</b><div class="msgs" id="bm" style="height:170px;margin-top:.4rem" aria-live="polite"></div>
+ <div class="row"><input id="bi" aria-label="Sual" placeholder="Sual…" onkeydown="if(event.key=='Enter')ask()"><button class="p" onclick="ask()">→</button></div></div>
+ <button class="p" onclick="tgB()" aria-label="Çat-botu aç">💬 Kömək</button></div>
+
+<dialog id="consent" aria-labelledby="ct"><h2 id="ct">Məxfilik və konfidensiallıq öhdəliyi</h2>
+ <p>Şəxsi və tibbi-sosial məlumatlar qorunur. Onları yalnız xidməti məqsədlə istifadə etməyi, üçüncü şəxslərə verməməyi və bütün əməliyyatlarınızın audit jurnalında qeydə alındığını qəbul edirsiniz.</p>
+ <label style="font-weight:400"><input type="checkbox" id="cc" style="width:auto"> Oxudum və razıyam (v1.0)</label>
+ <p class="row"><button class="p" id="cb" disabled>Təsdiq et</button><button onclick="logout()">Ləğv et</button></p></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R={sw:{n:'Sosial işçi',i:'🧑‍💼',c:'#2563eb',nav:'dash cl wiz ver chat ref rep'},ps:{n:'Psixoloq',i:'🧠',c:'#7c3aed',nav:'dash cl tool ver ref'},dr:{n:'Həkim',i:'🩺',c:'#dc2626',nav:'dash cl tool ver ref'},lw:{n:'Hüquqşünas',i:'⚖️',c:'#b45309',nav:'dash cl tool ver ref'},ap:{n:'Müraciətçi',i:'👤',c:'#059669',nav:'dash prof app2 chat'},ad:{n:'İnzibatçı',i:'⚙️',c:'#475569',nav:'dash adm aud'},au:{n:'Auditor',i:'🔍',c:'#0e7490',nav:'dash aud'}};
+const NV={dash:'🏠 Panel',wiz:'📝 Qiymətləndirmə',tool:'🧰 Mənim alətim',app2:'📄 Müraciət',chat:'💬 Çat/Zəng',ref:'🔀 Yönləndirmə',adm:'👥 İstifadəçilər',aud:'🔍 Audit',cl:'📇 Müraciətçi məlumatı',prof:'🪪 Şəxsi məlumatlar',ver:'🏛 Qurum yoxlaması',rep:'📊 Hesabat'};
+const CODES={SW:'sw',PS:'ps',DR:'dr',LW:'lw',AD:'ad',AU:'au'};
+let role,audit=[],ip='10.20.4.'+(10+Math.floor(Math.random()*80));
+function lg2(a,d=''){audit.unshift({t:new Date().toISOString().replace('T',' ').slice(0,19),u:role?R[role].n:'anonim',ip,a,d});rAud()}
+function rAud(){const f=($('#af').value||'').toLowerCase();$('#ab').innerHTML=audit.filter(r=>JSON.stringify(r).toLowerCase().includes(f)).map(r=>`<tr><td>${r.t}</td><td>${r.u}</td><td>${r.ip}</td><td>${r.a}</td><td>${r.d}</td></tr>`).join('')}
+function stab(n){$('#s1').style.display=n==1?'':'none';$('#s2').style.display=n==2?'':'none';$('#t1').classList.toggle('on',n==1);$('#t2').classList.toggle('on',n==2)}
+function fill(c){$('#kc').value=c;$('#kp').value='demo1234';$('#k2').value='123456'}
+function loginAp(){if(!$('#ae').value||!$('#apw').value)return alert('Məlumatları daxil edin');enter('ap','Müraciətçi: e-poçt/FİN + şifrə')}
+function loginSima(){$('#sm').textContent='⏳ SİMA təsdiqi gözlənilir…';setTimeout(()=>enter($('#sr').value,'SİMA rəqəmsal imza'),1100)}
+function loginKod(){const r=CODES[($('#kc').value||'').slice(0,2).toUpperCase()];if(!r||!$('#kp').value)return alert('Kod və ya parol yanlışdır');if($('#k2').value!=='123456')return alert('2FA kodu yanlışdır (demo: 123456)');enter(r,'Kod + parol + 2FA')}
+function enter(r,how){role=r;lg2('LOGIN',how);$('#login').style.display='none';$('#app').style.display='grid';document.documentElement.style.setProperty('--acc',R[r].c);
+$('#who').textContent=R[r].i+' '+R[r].n;$('#nav').innerHTML=R[r].nav.split(' ').map(k=>`<button class="nb" data-k="${k}" onclick="show('${k}')">${NV[k]}</button>`).join('');
+dash();$('#consent').showModal();$('#cc').checked=false;$('#cb').disabled=true;show('dash',1)}
+function logout(){if(role)lg2('LOGOUT');if($('#consent').open)$('#consent').close();role=null;$('#app').style.display='none';$('#login').style.display='grid';$('#sm').textContent='Rəqəmsal imza tətbiqində təsdiq tələb olunacaq (mock).';document.documentElement.style.setProperty('--acc','#2563eb')}
+$('#consent').addEventListener('cancel',e=>e.preventDefault());$('#cc').onchange=e=>$('#cb').disabled=!e.target.checked;
+$('#cb').onclick=()=>{$('#consent').close();lg2('CONSENT','Məxfilik razılaşması v1.0 təsdiqləndi')};
+function show(k,q){$$('section').forEach(s=>s.classList.toggle('on',s.id===k));$$('.nb').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k));if(!q)lg2('VIEW','Səhifə: '+NV[k]);if(k==='wiz')rStep();if(k==='tool')rTool();if(k==='ref')rRef();if(k==='prof'){pform('#pf',1);chips('#pfs',1)}if(k==='cl')rCl();if(k==='ver')rVer();if(k==='rep')rRep();if(k==='chat'&&!$('#msgs').children.length)am('#msgs','Salam! Sualınız varsa yazın.',0)}
+// PANEL
+function dash(){const x=R[role],full=role==='sw'||role==='ap';const st={sw:[['📂',24,'Aktiv işlər'],['🆕',7,'Yeni müraciətlər'],['🔀',5,'Açıq yönləndirmə'],['📅',3,'Planlı görüş']],ap:[['📄',1,'Müraciətim'],['📎',3,'Yüklənən sənəd'],['💬',2,'Yeni mesaj'],['⏱',4,'Gözləmə (gün)']],ad:[['👥',42,'İstifadəçi'],['🔐',42,'2FA aktiv'],['⚠️',2,'Şübhəli giriş'],['📜',1280,'Audit qeydi']],au:[['📜',1280,'Audit qeydi'],['✏️',212,'Dəyişiklik'],['🚪',96,'Giriş/çıxış'],['🚩',2,'Qeyd olunan']]}[role]||[['📥',6,'Gələn işlər'],['⏳',3,'Rəy gözləyən'],['✔',12,'Tamamlanıb'],['🧰',1,'Aktiv alət']];
+const msg={sw:'Bu gün 3 görüşünüz və 2 yekun rəy gözləyir.',ap:'Müraciətinizin cari vəziyyəti aşağıda göstərilir.',ad:'Sistem sağlamdır, rollar aktualdır.',au:'Audit jurnalı real vaxtda izlənir.'}[role]||'Sizə yönləndirilmiş işlər üzrə rəy gözlənilir.';
+const tl=['Müraciət qəbul edildi','Sənədlər yoxlanıldı','Ehtiyacların qiymətləndirilməsi','Mütəxəssis rəyləri','Yekun rəy'];
+$('#dash').innerHTML=`<div class="hero"><h2>${x.i} Xoş gəldiniz, ${x.n}</h2><p style="margin:.3rem 0 0">${msg}</p></div>
+<div class="grid">${st.map(s=>`<div class="card stat"><i>${s[0]}</i><b>${s[1]}</b>${s[2]}</div>`).join('')}</div>
+${role==='ap'?`<div class="card"><h3>Müraciətin gedişi</h3><ul class="tl">${tl.map((t,i)=>`<li class="${i<2?'dn':i==2?'cur':''}">${t}</li>`).join('')}</ul></div>`:role==='ad'||role==='au'?'':`<div class="card"><h3>İşlər</h3><table><thead><tr><th>№</th><th>Müraciətçi</th><th>FİN</th><th>Mərhələ</th><th>Status</th></tr></thead><tbody>${[[101,'Aysel Məmmədova','AZ1A2B3C','Ehtiyac qiymətləndirməsi','Davam edir'],[102,'Elnur Rzayev','AZ4D5E6F','İlkin müraciət','Yeni'],[103,'Günel Əliyeva','AZ7G8H9J','Yekun rəy','Tamamlanır']].map(r=>`<tr><td><a href="#" onclick="viewCase(${r[0]});return false">#${r[0]} 🔎</a></td><td>${full?r[1]:`<span class=mask>${r[1][0]}*** ${r[1].split(' ')[1][0]}***</span>`}</td><td>${role==='sw'?r[2]:'<span class=mask>••••••••</span>'}</td><td>${r[3]}</td><td><span class="badge">${r[4]}</span></td></tr>`).join('')}</tbody></table></div>`}
+<p class="noprint"><button onclick="pr()">🖨 PDF / Çap</button></p>`}
+// WIZARD (seçimlərlə)
+const L=['Yoxdur','Güclü','Orta','Zəif'];
+const S=[{t:'1. İlkin müraciət',f:[['src','Müraciət mənbəyi','radio',['Şəxsən','Elektron portal','Qanuni nümayəndə','Qurum yönləndirməsi']],['typ','Müraciət növü','radio',['İlkin','Təkrar','Təcili']],['grp','Əlilliyin növü','select',['Seçin…','Fiziki','Görmə','Eşitmə','Əqli','Psixososial','Çoxsaylı']],['nt','Qeyd','text']]},
+{t:'2. Ehtiyaclar',f:[['adl','Gündəlik fəaliyyət','scale',['Qidalanma','Gigiyena','Geyinmə','Hərəkət','Ünsiyyət']],['env','Ətraf mühit maneələri','check',['Pilləkən','Nəqliyyat','Mənzil','Rəqəmsal əlçatanlıq','Ünsiyyət vasitələri']],['aid','Köməkçi vasitə','check',['Əlil arabası','Eşitmə aparatı','Əsa','Protez','Yoxdur']]]},
+{t:'3. Sosial-psixoloji',f:[['fam','Ailə dəstəyi','radio',['Güclü','Orta','Zəif','Yoxdur']],['mood','Müşahidələr','check',['Narahatlıq','Depressiv əhval','Təcrid','Sabit əhval','Aqressiya']],['occ','Məşğulluq/təhsil','select',['Seçin…','Təhsil alır','İşləyir','İşsiz','Pensiyaçı','Uşaq']],['nt','Qeyd','text']]},
+{t:'4. Reabilitasiya planı',f:[['goal','Məqsədlər','check',['Hərəkətliliyin artırılması','Təhsilə qayıdış','Məşğulluq','Psixoloji dəstək','Sosial inteqrasiya','Ev adaptasiyası']],['dur','Müddət','select',['Seçin…','3 ay','6 ay','12 ay','24 ay']],['resp','Məsul tərəflər','check',['Sosial işçi','Psixoloq','Həkim','Hüquqşünas','Kənar qurum']]]},
+{t:'5. Yekun rəy',f:[['res','Nəticə','radio',['Tam dəstək tövsiyə olunur','Qismən dəstək','Təkrar qiymətləndirmə','Əlavə sənəd tələb olunur']],['ref','Yönləndirmə','check',['Psixoloq','Həkim','Hüquqşünas','Təhsil','Məşğulluq','Tibb']],['nt','Əlavə rəy','text']]}];
+let sn=0;const W=S.map(()=>({}));
+function rStep(){$('#steps').innerHTML=S.map((s,i)=>`<span class="${i==sn?'on':Object.keys(W[i]).length?'dn':''}" onclick="save();sn=${i};rStep()">${s.t}</span>`).join('');
+$('#sb').innerHTML=`<h3>${S[sn].t}</h3>`+S[sn].f.map(([k,l,t,o])=>{const v=W[sn][k];let h=`<label>${l}</label>`;
+if(t=='radio')h+=`<div class="opts">${o.map(x=>`<label><input type="radio" name="${k}" value="${x}" ${v==x?'checked':''}>${x}</label>`).join('')}</div>`;
+if(t=='check')h+=`<div class="opts">${o.map(x=>`<label><input type="checkbox" name="${k}" value="${x}" ${(v||[]).includes(x)?'checked':''}>${x}</label>`).join('')}</div>`;
+if(t=='select')h+=`<select id="w_${k}">${o.map(x=>`<option ${v==x?'selected':''}>${x}</option>`).join('')}</select>`;
+if(t=='scale')h+=o.map((x,i)=>`<div class="sc"><span>${x}</span><select id="w_${k}${i}">${['0 – Müstəqil','1 – Az kömək','2 – Çox kömək','3 – Tam asılı'].map((y,j)=>`<option value="${j}" ${(v||[])[i]==j?'selected':''}>${y}</option>`).join('')}</select></div>`).join('');
+if(t=='text')h+=`<textarea id="w_${k}" rows="2">${v||''}</textarea>`;return h}).join('')}
+function save(m){S[sn].f.forEach(([k,l,t,o])=>{if(t=='radio'){const e=$(`input[name=${k}]:checked`);if(e)W[sn][k]=e.value}else if(t=='check')W[sn][k]=$$(`input[name=${k}]:checked`).map(e=>e.value);else if(t=='scale')W[sn][k]=o.map((_,i)=>$('#w_'+k+i).value);else W[sn][k]=$('#w_'+k).value});lg2('UPDATE','Addım redaktə edildi: '+S[sn].t);if(m)rStep()}
+function go(d){save();sn=Math.min(4,Math.max(0,sn+d));rStep()}
+// MÜTƏXƏSSİS ALƏTLƏRİ
+const OP=['Heç vaxt','Bəzən','Tez-tez','Hər zaman'];
+const T={ps:[{n:'Emosional vəziyyət şkalası',k:'s',q:['Narahatlıq hissi','Ruh düşkünlüyü','Yuxu problemləri','Sosial təcrid','Konsentrasiya çətinliyi'],o:OP,r:['Aşağı risk','Orta narahatlıq – izləmə','Yüksək – təcili müdaxilə']},{n:'Sosial adaptasiya şkalası',k:'s',q:['Ünsiyyət qurma','Qrupda iştirak','Gündəlik rutin','Yeni mühitə uyğunlaşma','Dəstək istəmək'],o:['Çətin','Qismən','Rahat'],r:['Aşağı adaptasiya','Orta adaptasiya','Yüksək adaptasiya']}],
+dr:[{n:'Barthel gündəlik fəaliyyət indeksi',k:'s',q:['Qidalanma','Hərəkət/transfer','Şəxsi gigiyena','Pilləkən','Geyinmə'],o:['Asılı (0)','Qismən (1)','Müstəqil (2)'],r:['Ağır asılılıq','Orta asılılıq','Yüngül / müstəqil']},{n:'Funksional məhdudiyyət dərəcəsi',k:'s',q:['Görmə','Eşitmə','Hərəkət','Nitq','Koqnitiv funksiya'],o:['Yoxdur','Yüngül','Orta','Ağır'],r:['Yüngül məhdudiyyət','Orta məhdudiyyət','Ağır məhdudiyyət']}],
+lw:[{n:'Hüquqi hüquq yoxlama siyahısı',k:'c',q:['Sosial müavinət hüququ yoxlanıldı','Qanuni nümayəndəlik rəsmiləşdirilib','Sənədlər tam','Güzəşt və imtiyazlar izah olunub','İş/təhsil hüquqları izah olunub'],r:['Natamam','Qismən','Tam uyğun']},{n:'Müavinət uyğunluq yoxlaması',k:'c',q:['Əlillik qərarı mövcuddur','Ünvan qeydiyyatı təsdiqlənib','Bank hesabı göstərilib','Təkrar ödəniş yoxdur','Nümayəndə səlahiyyəti yoxlanılıb'],r:['Natamam','Qismən','Uyğundur']}]};
+function cur(){return T[role][+$('#tsel').value||0]}
+function rTool(){const a=T[role],e=$('#tsel');if(e.dataset.r!==role){e.innerHTML=a.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');e.dataset.r=role}const t=cur();$('#tn').textContent=R[role].i+' '+t.n;$('#tb').innerHTML=t.q.map((q,i)=>t.k=='c'?`<div class="opts" style="margin:.4rem 0"><label><input type="checkbox" class="ti">${q}</label></div>`:`<div class="sc"><span>${q}</span><select class="ti">${t.o.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('');$$('.ti').forEach(x=>x.onchange=calc);calc();rNotes()}
+function calc(){const t=cur(),v=$$('.ti').map(e=>e.type=='checkbox'?+e.checked:+e.value),mx=t.k=='c'?1:t.o.length-1,p=v.reduce((x,y)=>x+y,0)/(v.length*mx)*100;$('#tr').textContent=`Nəticə: ${Math.round(p)}% – ${t.r[p<34?0:p<67?1:2]}`}
+function saveTool(){lg2('CREATE','Mütəxəssis rəyi: '+cur().n+' ('+$('#tr').textContent+')');alert('Rəy sosial işçiyə göndərildi')}
+const NOTES=[];function addNote(){const v=$('#ni').value.trim();if(!v)return;NOTES.unshift({t:new Date().toISOString().replace('T',' ').slice(0,16),w:R[role].n,x:v});$('#ni').value='';lg2('CREATE','Görüş qeydi əlavə edildi');rNotes()}
+function rNotes(){$('#nl').innerHTML=NOTES.map(n=>`<li>${n.t} · <b>${n.w}</b>: ${n.x}</li>`).join('')||'<li class="hint">Hələ qeyd yoxdur</li>'}
+// MÜRACİƏTÇİ MƏLUMATLARI
+const NM={101:'Aysel Məmmədova',102:'Elnur Rzayev',103:'Günel Əliyeva'},mk=n=>n[0]+'*** '+n.split(' ')[1][0]+'***';
+const SV=['Əlilliyin qiymətləndirilməsi','Reabilitasiya planı','Texniki yardımçı vasitələr','Sosial müavinət','Psixoloji dəstək','Hüquqi məsləhət','Təhsil dəstəyi','Məşğulluq dəstəyi','Ev şəraitində xidmət'];
+const F=[['ad','Ad','t',1],['soyad','Soyad','t',1],['ata','Ata adı','t',1],['fin','FİN','t',1],['dt','Doğum tarixi','date',1],['cins','Cins','s',1,['Qadın','Kişi']],['tel','Telefon','t',1],['em','E-poçt','t',1],['unv','Ünvan','t',1],['grp','Əlilliyin növü','s',0,['Fiziki','Görmə','Eşitmə','Əqli','Psixososial','Çoxsaylı']],['rep','Qanuni nümayəndə','t',0],['med','Tibbi-sosial qeyd','x',0]];
+const P={ad:'Aysel',soyad:'Məmmədova',ata:'Rəşid qızı',fin:'AZ1A2B3C',dt:'1994-05-12',cins:'Qadın',tel:'+994501234567',em:'aysel@mail.az',unv:'Bakı, Nərimanov r.',grp:'Fiziki',rep:'',med:'',svc:['Əlilliyin qiymətləndirilməsi','Psixoloji dəstək']};
+const sp=()=>!['sw','ap'].includes(role);
+function pform(h,ed){$(h).innerHTML=F.map(([k,l,t,idn,o])=>{const m=sp()&&idn,d=(!ed||m)?'disabled':'',v=m?'••••••':(P[k]||''),id=h.slice(1)+'_'+k;return `<div><label for="${id}">${l}</label>`+(t=='s'?`<select id="${id}" ${d}>${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`:t=='x'?`<textarea id="${id}" rows="2" ${d}>${v}</textarea>`:`<input id="${id}" type="${t=='date'&&!m?'date':'text'}" value="${v}" ${d}>`)+'</div>'}).join('')}
+function chips(h,ed){$(h).innerHTML=SV.map(x=>`<label><input type="checkbox" value="${x}" ${P.svc.includes(x)?'checked':''} ${ed&&!sp()?'':'disabled'}>${x}</label>`).join('')}
+let edm=0;function rCl(){edm=0;$('#edb').textContent='✏️ Redaktə rejimi';$('#csv').style.display='none';pform('#cf',0);chips('#cfs',0);$('#clb').textContent=sp()?'🔒 Məxfi sahələr maskalıdır':'Tam giriş'}
+function tgEd(){edm=!edm;$('#csv').style.display=edm?'':'none';$('#edb').textContent=edm?'✖ Redaktəni bağla':'✏️ Redaktə rejimi';pform('#cf',edm);chips('#cfs',edm)}
+function saveP(h){const ch=[];F.forEach(([k,l])=>{const e=$(h+'_'+k);if(!e||e.disabled)return;if(e.value!==(P[k]||'')){ch.push(l+': '+(P[k]||'—')+' → '+e.value);P[k]=e.value}});const c=$(h+'s input');if(c&&!c.disabled){const sv=$$(h+'s input:checked').map(e=>e.value);if(sv.join()!==P.svc.join()){ch.push('Xidmətlər: '+P.svc.length+' → '+sv.length);P.svc=sv}}
+lg2('UPDATE','Müraciətçi məlumatı redaktə edildi'+(ch.length?' ('+ch.join('; ')+')':' (dəyişiklik yoxdur)'));alert('Yadda saxlanıldı')}
+// QURUM YOXLAMASI
+const V=[['Şəxsiyyət, FİN, doğum tarixi','Daxili İşlər Nazirliyi / ASAN','Kimliyin təsdiqi','sw lw'],['Əlillik statusu və ekspertiza nəticələri','TSERA (Tibbi-Sosial Ekspertiza və Reabilitasiya Agentliyi)','Mövcud əlillik qərarı','sw dr'],['Tibbi arayış, diaqnoz','TƏBİB elektron səhiyyə sistemi','Tibbi əsaslandırma','sw dr ps'],['Pensiya, staj, ödənişlər','DSMF (Dövlət Sosial Müdafiə Fondu)','Müavinət/staj yoxlaması','sw lw'],['Məşğulluq statusu','Dövlət Məşğulluq Agentliyi','Məşğulluq dəstəyi','sw'],['Təhsil statusu','Təhsil Nazirliyi (EMIS)','Təhsil dəstəyi','sw ps'],['Ünvan, mülkiyyət','Dövlət Əmlak Xidməti','Ev adaptasiyası, ünvan','sw lw'],['Qanuni nümayəndəlik','Ədliyyə Nazirliyi / notarial reyestr','Nümayəndəlik səlahiyyəti','sw lw'],['Sosial yardım statusu','DOST Agentliyi','Mövcud xidmətlər','sw lw']];
+const VS=V.map(()=>'Gözləyir');
+function rVer(){$('#vb').innerHTML=V.map((v,i)=>[v,i]).filter(([v])=>v[3].split(' ').includes(role)).map(([v,i])=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${VS[i]}</td><td class="noprint"><button onclick="vOne(${i})">Yoxla</button></td></tr>`).join('')}
+function vOne(i){VS[i]='⏳ Yoxlanılır…';rVer();setTimeout(()=>{VS[i]=i%4==3?'⚠ Uyğunsuzluq – əl ilə yoxlayın':'✔ Təsdiqləndi';lg2('VERIFY',V[i][1]+' – '+V[i][0]+': '+VS[i]);rVer()},700)}
+function vAll(){V.forEach((v,i)=>v[3].split(' ').includes(role)&&vOne(i))}
+// HESABAT
+function rRep(){const m={'Aylıq':1,'Rüblük':3,'İllik':12}[$('#rp').value]||1,cnt=x=>refs.filter(r=>r.st===x).length;const sv=[['Əlilliyin qiymətləndirilməsi',14],['Reabilitasiya planı',9],['Psixoloji dəstək',7],['Texniki yardımçı vasitələr',6],['Hüquqi məsləhət',4],['Məşğulluq dəstəyi',3]],mx=14*m;
+$('#rb').innerHTML=`<div class="grid"><div class="card stat"><i>📥</i><b>${18*m}</b>Yeni müraciət</div><div class="card stat"><i>✅</i><b>${11*m}</b>Tamamlanan qiymətləndirmə</div><div class="card stat"><i>⏱</i><b>9</b>Orta müddət (gün)</div><div class="card stat"><i>🔀</i><b>${refs.length+4*m}</b>Yönləndirmə</div></div>
+<div class="g2"><div class="card"><h3>Xidmət tələbatı</h3>${sv.map(([n,v])=>`<div>${n}<div class="bar"><i style="width:${v/14*100}%">${v*m}</i></div></div>`).join('')}</div><div class="card"><h3>Yönləndirmə statusları</h3>${RS.map(x=>`<div>${x}<div class="bar"><i style="width:${Math.max(10,cnt(x)/Math.max(1,refs.length)*100)}%">${cnt(x)}</i></div></div>`).join('')}</div></div>
+<div class="card" style="margin-top:.8rem"><h3>Xülasə</h3><p>${$('#rp').value} dövr üçün ${18*m} müraciət qəbul edilib, ${11*m} qiymətləndirmə tamamlanıb. Ən çox tələb olunan xidmət: ${sv[0][0]}. Açıq yönləndirmələr: ${refs.length-cnt('Tamamlandı')-cnt('Rədd edildi')}. <span class="hint">(Demo göstəricilər)</span></p></div>`}
+// ÇAT, YÖNLƏNDİRMƏ
+function am(b,t,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$(b).append(d);$(b).scrollTop=1e9}
+function send(){const v=$('#mi').value.trim();if(!v)return;am('#msgs',v,1);$('#mi').value='';lg2('CREATE','Çat mesajı (şifrəli)');setTimeout(()=>am('#msgs','Mesajınız qəbul edildi.',0),500)}
+function call(k){lg2('CREATE',k+' zəng – qeydiyyat aktiv');am('#msgs','⏺ '+k+' zəng başladı. Qeydiyyat case arxivinə yazılır.',0)}
+const RT=['Psixoloq','Həkim','Hüquqşünas','Kənar: Təhsil','Kənar: Məşğulluq','Kənar: Tibb'],RS=['Göndərildi','Qəbul edildi','İcrada','Tamamlandı','Rədd edildi'];
+const refs=[{c:101,to:'Psixoloq',st:'Qəbul edildi',pr:'Orta',nt:'Psixoloji qiymətləndirmə tələb olunur'},{c:103,to:'Həkim',st:'Göndərildi',pr:'Yüksək',nt:'Tibbi arayış yenilənməlidir'}];
+function rRef(){const sw=role==='sw';$('#radd').style.display=sw?'':'none';$('#refs tbody').innerHTML=refs.map((r,i)=>[r,i]).filter(([r])=>sw||r.to===R[role].n).map(([r,i])=>`<tr><td><a href="#" onclick="viewCase(${r.c});return false">#${r.c} 🔎</a></td><td>${sw?NM[r.c]:mk(NM[r.c])}</td><td>${r.to}</td><td>${r.pr}</td><td><span class="badge">${r.st}</span></td><td>${r.nt}</td><td class="noprint"><button onclick="editRef(${i})" aria-label="Redaktə">✏️</button></td></tr>`).join('')}
+function addRef(){refs.unshift({c:+$('#rcs').value,to:$('#rt').value,st:'Göndərildi',pr:'Orta',nt:''});lg2('CREATE','Yönləndirmə: Case #'+$('#rcs').value+' → '+$('#rt').value);rRef();editRef(0)}
+function editRef(i){const r=refs[i],d=role==='sw'?'':'disabled',sel=(id,o,v,dd)=>`<select id="${id}" ${dd}>${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+$('#gdb').innerHTML=`<h2>✏️ Yönləndirmə – Case #${r.c}</h2><label>Qurum / mütəxəssis</label>${sel('e1',RT,r.to,d)}<label>Prioritet</label>${sel('e2',['Aşağı','Orta','Yüksək'],r.pr,d)}<label>Status</label>${sel('e3',RS,r.st,'')}<label>Qeyd</label><textarea id="e4" rows="3">${r.nt}</textarea><p class="row"><button class="p" onclick="svRef(${i})">💾 Saxla</button></p>`;$('#gd').showModal()}
+function svRef(i){const r=refs[i],n={to:$('#e1').value,pr:$('#e2').value,st:$('#e3').value,nt:$('#e4').value},ch=Object.keys(n).filter(k=>n[k]!==r[k]).map(k=>k+': '+r[k]+' → '+n[k]);Object.assign(r,n);if(ch.length)lg2('UPDATE','Yönləndirmə #'+r.c+' ('+ch.join('; ')+')');$('#gd').close();rRef()}
+function viewCase(c){const sw=role==='sw',p=c==101?P:{grp:'—',svc:[]},rs=refs.filter(r=>r.c==c);$('#gdb').innerHTML=`<h2>Case #${c}</h2><p><b>Müraciətçi:</b> ${sw?NM[c]:mk(NM[c])}</p><p><b>Əlilliyin növü:</b> ${p.grp}</p><p><b>Xidmətlər:</b> ${p.svc.join(', ')||'—'}</p><p><b>Qiymətləndirmə nəticəsi:</b> ${W[4].res||'tamamlanmayıb'}</p><h3>Yönləndirmələr</h3><ul>${rs.map(r=>`<li>${r.to} – <span class="badge">${r.st}</span> (${r.pr}) – ${r.nt||'qeyd yoxdur'}</li>`).join('')||'<li>Yoxdur</li>'}</ul>`;$('#gd').showModal();lg2('VIEW','Case #'+c+' təfərrüatı')}
+// ƏLÇATANLIQ
+function tgA(){const o=$('#a11y').classList.toggle('open');$('#fab').setAttribute('aria-expanded',o)}
+let z=16;function fs(d){z=Math.min(26,Math.max(12,z+d*2));document.documentElement.style.fontSize=z+'px'}
+function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='az-AZ';speechSynthesis.speak(u)}
+document.addEventListener('focusin',e=>{if($('#tts').checked)speak(e.target.getAttribute('aria-label')||e.target.innerText||'')});
+function dictate(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Brauzer dəstəkləmir');const r=new SR();r.lang='az-AZ';r.onresult=e=>{const t=e.results[0][0].transcript.toLowerCase(),m={panel:'dash',qiymətləndirmə:'wiz',çat:'chat',yönləndirmə:'ref',audit:'aud',müraciət:'app2'};for(const w in m)if(t.includes(w)&&role&&R[role].nav.includes(m[w]))show(m[w])};r.start()}
+// ÇAT-BOT (mock; real: POST /api/chatbot → RAG)
+function tgB(){const w=$('#botwin');w.style.display=w.style.display=='block'?'none':'block';if(!$('#bm').children.length)am('#bm',role==='ap'||!role?'Salam! Müraciət qaydaları, sənədlər və hüquqlar barədə soruşun.':'Salam! Qanunvericilik və prosedurlar barədə soruşun.',0)}
+function ask(){const v=$('#bi').value.trim();if(!v)return;am('#bm',v,1);$('#bi').value='';const l=v.toLowerCase();setTimeout(()=>am('#bm',l.includes('sənəd')?'Əsas sənədlər: şəxsiyyət vəsiqəsi, tibbi arayış, ərizə. Dəqiq siyahı üçün rəsmi qanunvericiliyi yoxlayın.':l.includes('hüquq')?'Əlilliyi olan şəxslərin sosial müdafiə, reabilitasiya və əlçatan xidmətlər hüququ var.':'Sualı dəqiqləşdirin. (Demo cavab)',0),500)}
+function pr(){lg2('PRINT','Rəsmi sənəd çapı');window.print()}
+</script>
+</body>
+</html>
